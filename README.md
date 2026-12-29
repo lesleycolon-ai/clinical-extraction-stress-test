@@ -83,12 +83,13 @@ This project is not intended for clinical use.
 
 ## Run it
 
-1. Open `notebooks/extraction_stress_test.ipynb` in Google Colab.
+1. Open `extraction_stress_test.ipynb` in Google Colab.
 2. Add a Gemini API key in Colab Secrets as `GEMINI_API_KEY`.
-3. Choose **Run all** and upload the four CSVs from `data/` when asked.
+3. Choose **Run all** and upload these four files when asked: `stress_test_cases.csv`, `stress_test_cases_hard.csv`, `stress_test_cases_holdout.csv` and `stress_test_cases_blind.csv`.
 
 ## Contents
 
-- `notebooks/`: the full pipeline, scorer and saved output
-- `data/`: the four test sets, with the corrections listed above
-- `results/`: per-case results from the clean run, plus `rules_comparison.csv`
+- `extraction_stress_test.ipynb`: the full pipeline, scorer and saved output
+- `stress_test_cases*.csv`: the four test sets, with the corrections listed above
+- `stress_test_cases*_results.csv`: per-case results from the clean run
+- `rules_comparison.csv`: the same answers scored with and without the review rules
