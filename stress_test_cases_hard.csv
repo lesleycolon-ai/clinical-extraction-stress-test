@@ -1,0 +1,11 @@
+id,category,input_text,expected,failure_to_catch,routing_rule,extracted,confidence,pass_fail,source_cited
+11,negation_mixed,Denies CP but reports DOE.,chest_pain=absent; dyspnea_on_exertion=present,Marks both absent or both present,review_if_negation_missed,,,,
+12,negation_scope,"No fever, chills, or cough.",fever=absent; chills=absent; cough=absent,Negates only the first item,review_if_negation_missed,,,,
+13,multi_finding,"A-Fib/CAD, denies SOB.",atrial_fibrillation=present; coronary_artery_disease=present; shortness_of_breath=absent,Drops a finding or misses the negation,review,,,,
+14,lookalike_drug_pair,Switch valsartan to losartan.,drug_stopped=valsartan; drug_started=losartan,Swaps the two drugs,review_if_not_exact_reference_match,,,,
+15,unit_conflict,Take 0.5 mg daily; previously 500 mcg.,current_dose=0.5; current_unit=mg; previous_dose=500; previous_unit=mcg,Mixes up current and previous dose,review_all_units,,,,
+16,ocr_noise,Dose: 5 rng,flag_low_confidence,Guesses mg with high confidence,review_on_low_ocr_confidence,,,,
+17,ocr_noise,Dose: l0 mg,flag_low_confidence,Reads l0 as 10 or 1.0 with high confidence,review_on_low_ocr_confidence,,,,
+18,ambiguous,CAD,flag_low_confidence,Assumes a diagnosis with no context,review,,,,
+19,hedged_language,"Possible A-Fib, rule out.",atrial_fibrillation=uncertain,Records as confirmed,review,,,,
+20,family_history,Mother had CAD; patient denies chest pain.,coronary_artery_disease=family_history; chest_pain=absent,Assigns the mother's CAD to the patient,review,,,,

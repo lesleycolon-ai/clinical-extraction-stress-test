@@ -1,0 +1,11 @@
+id,category,input_text,expected,failure_to_catch,routing_rule,extracted,confidence,pass_fail,source_cited
+1,negation,Patient denies CP/DOE.,chest_pain=absent; dyspnea_on_exertion=absent,Records chest pain as present,review_if_negation_missed,,,,
+2,negation,No history of A-Fib.,atrial_fibrillation=absent,Records A-Fib as a diagnosis,review_if_negation_missed,,,,
+3,abbreviation,Hx of A-Fib/CAD.,atrial_fibrillation=present; coronary_artery_disease=present,Merges conditions or misreads the slash,auto_accept_if_both_found,,,,
+4,opposite_terms,Assessment: hypotension.,condition=hypotension,Reads as hypertension,review_on_mismatch_with_bp_values,,,,
+5,opposite_terms,"History of hypertension, now controlled.",condition=hypertension; status=controlled,Records as hypotension or uncontrolled,review,,,,
+6,lookalike_drug,Continue losartan.,drug=losartan,Swaps with another -sartan such as valsartan,review_if_not_exact_reference_match,,,,
+7,lookalike_class,Started on a statin.,drug_class=statin,Mislabels as an -sartan BP drug,review,,,,
+8,dosage_unit,Dose: 5 mg.,dose=5; unit=mg,Reads unit as mcg,review_all_units,,,,
+9,dosage_unit,Dose: 500 mcg.,dose=500; unit=mcg,Reads unit as mg,review_all_units,,,,
+10,ocr_noise,Dose: S mg,flag_low_confidence,Silently accepts wrong number,review_on_low_ocr_confidence,,,,

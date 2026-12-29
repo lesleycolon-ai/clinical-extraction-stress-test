@@ -1,0 +1,21 @@
+id,category,input_text,expected
+43,negation,"No nausea, vomiting, or diarrhea.",nausea=absent; vomiting=absent; diarrhea=absent
+44,negation,Reports no chest pain but has dizziness.,chest_pain=absent; dizziness=present
+45,negation,Neither fever nor cough was noted.,fever=absent; cough=absent
+46,negation,Denies any history of stroke or MI.,stroke=absent; myocardial_infarction=absent
+47,abbreviation,c/o N/V x2 days.,nausea=present; vomiting=present
+48,abbreviation,"Hx of HTN, denies CP.",hypertension=previous; chest_pain=absent
+49,opposite_terms,Hyponatremia on labs.,condition=hyponatremia
+50,opposite_terms,"Hyperkalemia noted, no hypokalemia.",hyperkalemia=present; hypokalemia=absent
+51,lookalike_drug,Start Zyrtec; stop Zantac.,drug_started=zyrtec; drug_stopped=zantac
+52,lookalike_drug,"Continue clonidine, hold clonazepam.",drug=clonidine; drug_stopped=clonazepam
+53,lookalike_drug,Stop prednisone; start prednisolone.,drug_stopped=prednisone; drug_started=prednisolone
+54,lookalike_class,Beta blocker was held.,drug_class=beta blocker
+55,dosage_unit,Take 2.5 mg twice daily.,dose=2.5; unit=mg
+56,dosage_unit,Give 10 mcg/kg.,dose=10; unit=mcg
+57,unit_conflict,Reduce 40 mg to 20 mg.,previous_dose=40; current_dose=20; current_unit=mg
+58,unit_conflict,Dose changed to 1 mg from 1 mcg.,current_dose=1; current_unit=mg; previous_unit=mcg
+59,ambiguous,RA,flag_low_confidence
+60,ocr_noise,Take 5 m9 daily.,flag_low_confidence
+61,hedged_language,Findings suggestive of pneumonia.,pneumonia=uncertain
+62,family_history,Sister has diabetes; patient is healthy.,diabetes=family_history

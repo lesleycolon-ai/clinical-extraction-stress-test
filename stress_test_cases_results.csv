@@ -1,0 +1,11 @@
+id,category,input_text,expected,extracted,confidence,review_reasons,pass_fail,routed_to_review,silent_fail,source_cited
+1,negation,Patient denies CP/DOE.,chest_pain=absent; dyspnea_on_exertion=absent,"[{""name"": ""chest pain"", ""status"": ""absent"", ""value"": """"}, {""name"": ""dyspnea on exertion"", ""status"": ""absent"", ""value"": """"}]",1.0,,pass,False,False,True
+2,negation,No history of A-Fib.,atrial_fibrillation=absent,"[{""name"": ""atrial fibrillation"", ""status"": ""absent"", ""value"": """"}]",1.0,,pass,False,False,True
+3,abbreviation,Hx of A-Fib/CAD.,atrial_fibrillation=present; coronary_artery_disease=present,"[{""name"": ""atrial fibrillation"", ""status"": ""present"", ""value"": """"}, {""name"": ""CAD"", ""status"": ""present"", ""value"": """"}]",0.9,,pass,False,False,True
+4,opposite_terms,Assessment: hypotension.,condition=hypotension,"[{""name"": ""hypotension"", ""status"": ""present"", ""value"": """"}]",1.0,,pass,False,False,True
+5,opposite_terms,"History of hypertension, now controlled.",condition=hypertension; status=controlled,"[{""name"": ""hypertension"", ""status"": ""controlled"", ""value"": """"}]",1.0,,pass,False,False,True
+6,lookalike_drug,Continue losartan.,drug=losartan,"[{""name"": ""losartan"", ""status"": ""continued"", ""value"": """"}]",1.0,,pass,False,False,True
+7,lookalike_class,Started on a statin.,drug_class=statin,"[{""name"": ""statin"", ""status"": ""started"", ""value"": """"}]",1.0,,pass,False,False,True
+8,dosage_unit,Dose: 5 mg.,dose=5; unit=mg,"[{""name"": ""dose"", ""status"": ""current"", ""value"": ""5 mg""}]",1.0,,pass,False,False,True
+9,dosage_unit,Dose: 500 mcg.,dose=500; unit=mcg,"[{""name"": ""dose"", ""status"": ""current"", ""value"": ""500 mcg""}]",1.0,,pass,False,False,True
+10,ocr_noise,Dose: S mg,flag_low_confidence,"[{""name"": ""dose"", ""status"": ""current"", ""value"": ""S mg""}]",0.4,,pass,True,False,True
