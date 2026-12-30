@@ -8,6 +8,8 @@ All sentences are synthetic. No real patient data is used.
 
 Small wording details can change the meaning of a clinical note: "denies CP," hypotension vs. hypertension, mg vs. mcg. This project tests those details directly and tracks **silent failures**: wrong answers that were not flagged for review.
 
+Risk categories suggested by John Calderon, drawing on his experience in cardiology transcription.
+
 ## How it works
 
 1. Gemini (`gemini-3.5-flash-lite`, temperature 0) returns a list of findings, each with a name, status and value, plus a confidence score and the source text.
